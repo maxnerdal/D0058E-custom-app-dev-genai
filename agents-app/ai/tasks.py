@@ -69,10 +69,10 @@ def get_tasks() -> list[TaskDefinition]:
     The 3B model manages one tool call per task, so the work is split into
     small steps, each feeding the next:
     1. Search: assignments matching the candidate's preferences
-    2-4. Rules: one agreement rule each (from the knowledge base, when available)
-    5-6. Dates: HLR date and end of employment against the assignments' start dates
-    7. Check: each requirement per assignment
-    8. Answer: the message to the candidate
+    2-4. Rules: one fixed question per agreement rule, the same with and
+         without the knowledge base (the retrieval questions from report 4.1)
+    5. Check: each requirement per assignment
+    6. Answer: the message to the candidate
 
     {topic} is the candidate's needs analysis.
 
@@ -94,50 +94,25 @@ def get_tasks() -> list[TaskDefinition]:
     regel_tasks = [
         TaskDefinition(
             description=(
-                f"What does the framework agreement RS 2022-03983 say about {regel}? "
-                "Search the agreement with one question in Swedish that contains "
-                f"the Swedish term '{term}'."
+                f"Answer the question '{fraga}' about the framework agreement "
+                "RS 2022-03983. If you search, search with exactly this question."
             ),
-            expected_output=(
-                f"The agreement's rule on {regel}, quoted word for word with its "
-                "section number, or 'not found'."
-            ),
+            expected_output="The agreement's rule that answers the question.",
             agent_role="Kravkontrollant",
             tools=["rag_query"],
         )
-        for regel, term in (
-            ("the clinical experience required of a registered nurse", "legitimerad sjuksköterska"),
-            ("CPR training", "HLR-utbildning"),
-            ("quarantine for a consultant who has been employed in the region", "karens"),
+        for fraga in (
+            "Hur mycket klinisk erfarenhet krävs för en legitimerad sjuksköterska?",
+            "När måste HLR-utbildningen vara genomförd?",
+            "Hur lång karens gäller om konsulten har varit anställd i regionen?",
         )
     ]
-
-    hlr_datum_task = TaskDefinition(
-        description=(
-            behov + "Call datum_kontroll once: the candidate's HLR date first, then "
-            "the start date of every assignment from the search."
-        ),
-        expected_output="The lines returned by datum_kontroll, copied exactly.",
-        agent_role="Kravkontrollant",
-        tools=["datum_kontroll"],
-    )
-
-    karens_datum_task = TaskDefinition(
-        description=(
-            behov + "Call datum_kontroll once: the end date of the candidate's latest "
-            "employment in a region first, then the start date of every assignment "
-            "from the search. If no employment in a region has ended, answer "
-            "'No ended employment in a region' without calling the tool."
-        ),
-        expected_output="The lines returned by datum_kontroll, copied exactly.",
-        agent_role="Kravkontrollant",
-        tools=["datum_kontroll"],
-    )
 
     kontroll_task = TaskDefinition(
         description=(
             behov + "Check each assignment from the search against the three agreement "
-            "rules, the date calculations and the assignment's own requirements (Krav). "
+            "rules and the assignment's own requirements (Krav). Use datum_kontroll "
+            "for calculations between dates. "
             "Verdicts: met, not met, conditional (not met today but can be met "
             "before the assignment starts) or unclear (information missing)."
         ),
@@ -162,6 +137,4 @@ def get_tasks() -> list[TaskDefinition]:
         agent_role="Konsultchef",
     )
 
-    return [
-        sok_task, *regel_tasks, hlr_datum_task, karens_datum_task, kontroll_task, svar_task,
-    ]
+    return [sok_task, *regel_tasks, kontroll_task, svar_task]

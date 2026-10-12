@@ -77,13 +77,14 @@ class UppdragSokTool(BaseTool):
 
 class RAGQueryTool(BaseTool):
     name: str = "rag_query"
+    result_as_answer: bool = True
     description: str = (
         "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
         "Input: en fråga på svenska som använder avtalets egna ord."
     )
 
     def _run(self, text: str) -> str:
-        svar = requests.get(RAG_URL, params={"q": text, "top_k": 8}, timeout=180)
+        svar = requests.get(RAG_URL, params={"q": text, "top_k": 4}, timeout=180)
         chunkar = svar.json()["context"]
         return "\n\n".join(f"[{i}] {c}" for i, c in enumerate(chunkar, 1))
 
