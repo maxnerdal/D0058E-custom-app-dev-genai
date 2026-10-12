@@ -79,8 +79,7 @@ class RAGQueryTool(BaseTool):
     name: str = "rag_query"
     description: str = (
         "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
-        "Input: en konkret fråga på svenska, t.ex. "
-        "'Hur lång uppsägningstid gäller för konsulten?'."
+        "Input: en fråga på svenska som använder avtalets egna ord."
     )
 
     def _run(self, text: str) -> str:

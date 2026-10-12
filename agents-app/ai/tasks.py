@@ -95,7 +95,8 @@ def get_tasks() -> list[TaskDefinition]:
         TaskDefinition(
             description=(
                 f"What does the framework agreement RS 2022-03983 say about {regel}? "
-                "Search the agreement with one concrete question in Swedish."
+                "Search the agreement with one question in Swedish that contains "
+                f"the Swedish term '{term}'."
             ),
             expected_output=(
                 f"The agreement's rule on {regel}, quoted word for word with its "
@@ -104,10 +105,10 @@ def get_tasks() -> list[TaskDefinition]:
             agent_role="Kravkontrollant",
             tools=["rag_query"],
         )
-        for regel in (
-            "the clinical experience required of a registered nurse (legitimerad sjuksköterska)",
-            "CPR training (HLR-utbildning)",
-            "quarantine (karens) for a consultant who has been employed in the region",
+        for regel, term in (
+            ("the clinical experience required of a registered nurse", "legitimerad sjuksköterska"),
+            ("CPR training", "HLR-utbildning"),
+            ("quarantine for a consultant who has been employed in the region", "karens"),
         )
     ]
 
