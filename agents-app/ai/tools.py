@@ -84,7 +84,7 @@ class RAGQueryTool(BaseTool):
     )
 
     def _run(self, text: str) -> str:
-        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5, "generate": 0}, timeout=180)
+        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5}, timeout=180)
         chunkar = svar.json()["context"]
         return "\n\n".join(f"[{i}] {c}" for i, c in enumerate(chunkar, 1))
 
