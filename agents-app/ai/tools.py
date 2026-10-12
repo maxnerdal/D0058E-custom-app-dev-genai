@@ -77,11 +77,11 @@ class UppdragSokTool(BaseTool):
 
 class RAGQueryTool(BaseTool):
     name: str = "rag_query"
+    result_as_answer: bool = True
     description: str = (
         "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
         "Input: en fråga på svenska om ett avtalskrav, t.ex. "
-        "'Vilka krav ställer avtalet på konsultens kliniska erfarenhet?'. "
-        "Ställ en fråga per krav."
+        "'Vilka krav ställer avtalet på konsultens kliniska erfarenhet?'."
     )
 
     def _run(self, text: str) -> str:

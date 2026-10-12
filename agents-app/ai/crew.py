@@ -230,7 +230,7 @@ def initialize_crew(
     agent_map = build_agent_map(agent_defs, agents)
 
     # In hierarchical mode the Konsultchef leads the crew instead of working in it.
-    # Its own task gets no agent, so the manager decides who does it.
+    # The tasks get no agent, so the manager decides who does each one.
     manager = None
     if process_type == "hierarchical":
         manager = agent_map.pop(MANAGER_ROLE)
@@ -240,7 +240,7 @@ def initialize_crew(
 
     tasks = []
     for task_def in task_defs:
-        if manager is not None and task_def.agent_role == MANAGER_ROLE:
+        if manager is not None:
             tasks.append(create_task(task_def, None))
             _log(f"  Task created (manager decides): {task_def.description[:60]}...")
             continue
