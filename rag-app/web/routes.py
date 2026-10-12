@@ -248,8 +248,7 @@ def api_query():
     """
     REST API endpoint for inter-app RAG queries.
 
-    Accepts query params: ?q=<query>&top_k=5&collection=default&generate=1
-    generate=0 returns only the retrieved chunks, without an LLM answer.
+    Accepts query params: ?q=<query>&top_k=5&collection=default
     Returns JSON: {"answer": str, "context": list, "sources": list, "model": str, "query": str}
     """
     query = request.args.get("q", "").strip()
@@ -276,9 +275,6 @@ def api_query():
             {"text": r.text, "metadata": r.metadata, "score": r.score}
             for r in results
         ]
-
-        if request.args.get("generate", "1") == "0":
-            return jsonify({"context": context_chunks, "sources": sources, "query": query})
 
         # Generate answer
         backend = config.get("llm_backend", "ollama")
