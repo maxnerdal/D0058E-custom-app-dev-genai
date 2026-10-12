@@ -23,6 +23,8 @@ from crewai import Crew, Process
 from ai.agents import get_agents, create_agent, AgentDefinition
 from ai.tasks import get_tasks, create_task, TaskDefinition
 
+MANAGER_ROLE = "Konsultchef"
+
 
 def assemble_crew(
     agents: list,
@@ -30,6 +32,7 @@ def assemble_crew(
     process_type: str = "sequential",
     verbose: bool = True,
     on_task_done: Optional[Callable] = None,
+    manager_agent=None,
 ) -> Crew:
     """
     Assemble a CrewAI Crew from agents and tasks.
@@ -40,6 +43,7 @@ def assemble_crew(
         process_type: "sequential" or "hierarchical"
         verbose: Whether to enable verbose output
         on_task_done: Optional callback fired when a task completes
+        manager_agent: Agent that delegates the tasks in hierarchical mode
 
     Returns:
         Configured Crew instance ready for kickoff
@@ -57,6 +61,8 @@ def assemble_crew(
     )
     if on_task_done:
         kwargs["task_callback"] = on_task_done
+    if process_type == "hierarchical":
+        kwargs["manager_agent"] = manager_agent
 
     crew = Crew(**kwargs)
     return crew
@@ -222,8 +228,22 @@ def initialize_crew(
     # 4. Create task instances (match tasks to agents by role)
     _log("Creating task instances...")
     agent_map = build_agent_map(agent_defs, agents)
+
+    # In hierarchical mode the Konsultchef leads the crew instead of working in it.
+    # Its own task gets no agent, so the manager decides who does it.
+    manager = None
+    if process_type == "hierarchical":
+        manager = agent_map.pop(MANAGER_ROLE)
+        manager.allow_delegation = True
+        agents = [a for a in agents if a is not manager]
+        _log(f"  Manager agent: {MANAGER_ROLE}")
+
     tasks = []
     for task_def in task_defs:
+        if manager is not None and task_def.agent_role == MANAGER_ROLE:
+            tasks.append(create_task(task_def, None))
+            _log(f"  Task created (manager decides): {task_def.description[:60]}...")
+            continue
         assigned_agent = agent_map.get(task_def.agent_role)
         if assigned_agent is None:
             _log(f"  Warning: No agent found for role '{task_def.agent_role}'")
@@ -242,6 +262,7 @@ def initialize_crew(
         tasks=tasks,
         process_type=process_type,
         verbose=True,
+        manager_agent=manager,
     )
     if crew is None:
         raise NotImplementedError("assemble_crew not yet implemented")
@@ -335,6 +356,7 @@ def run_crew(
         process=crew.process,
         verbose=crew.verbose,
         task_callback=_task_done_cb,
+        manager_agent=crew.manager_agent,
     )
 
     _log(f"Starting crew execution with topic: {topic}")

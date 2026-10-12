@@ -17,6 +17,14 @@ from typing import Optional
 
 from crewai import Agent
 
+from ai.tools import DatumKontrollTool, RAGQueryTool, UppdragSokTool
+
+TOOL_MAP = {
+    "uppdrag_sok": UppdragSokTool,
+    "rag_query": RAGQueryTool,
+    "datum_kontroll": DatumKontrollTool,
+}
+
 
 @dataclass
 class AgentDefinition:
@@ -85,7 +93,10 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     Returns:
         CrewAI Agent instance
     """
+    from config import config
+
     llm_model = llm_client or _get_llm_model_string()
+    tools = [TOOL_MAP[name]() for name in definition.tools]
 
     agent = Agent(
         role=definition.role,
@@ -93,7 +104,9 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
         backstory=definition.backstory,
         llm=llm_model,
         function_calling_llm=None,  # Force text-based tool calling (ReAct) for local models
+        tools=tools,
         allow_delegation=definition.allow_delegation,
+        max_iter=config.get("max_iterations", 5),
         verbose=definition.verbose,
     )
 
@@ -102,56 +115,67 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
 
 def get_agents() -> list[AgentDefinition]:
     """
-    Return the baseline agent definitions for the course.
+    Return the agent definitions for the project crew.
 
-    The default crew consists of three agents:
-    - Researcher: Gathers and analyzes information on a topic
-    - Writer: Produces well-structured written content
-    - Reviewer: Reviews and improves content quality
+    The crew matches a nurse's needs analysis against assignments:
+    - Uppdragsresearcher: finds assignments that match the candidate's preferences
+    - Kravkontrollant: checks the agreement's and the assignment's requirements
+    - Konsultchef: decides what the candidate is told (manager in hierarchical mode)
+
+    The environment variable KUNSKAPSBAS=0 removes rag_query from the
+    Kravkontrollant, for the comparison without the knowledge base.
 
     Returns:
-        List of AgentDefinition objects for researcher, writer, and reviewer agents.
+        List of AgentDefinition objects in pipeline order.
     """
+    import os
+
+    kontroll_tools = ["datum_kontroll"]
+    if os.environ.get("KUNSKAPSBAS", "1") == "1":
+        kontroll_tools.insert(0, "rag_query")
+
     researcher = AgentDefinition(
-        role="Researcher",
-        goal="Gather comprehensive and accurate information on {topic}",
+        role="Uppdragsresearcher",
+        goal="Find the assignments that match the candidate's period, geography and type of work",
         backstory=(
-            "You are an experienced research analyst with a keen eye for detail. "
-            "You excel at finding relevant information, identifying key trends, "
-            "and synthesizing complex data into clear insights. Your research "
-            "forms the foundation for high-quality content creation."
+            "You work at a Swedish staffing agency for registered nurses. You know "
+            "the regions and towns of Sweden and turn a candidate's wishes into a "
+            "search. You only match on what the candidate wants. Whether the "
+            "candidate meets the requirements is checked by someone else."
+        ),
+        tools=["uppdrag_sok"],
+        allow_delegation=False,
+        verbose=True,
+    )
+
+    kontrollant = AgentDefinition(
+        role="Kravkontrollant",
+        goal=(
+            "Check, for each assignment, whether the candidate meets the framework "
+            "agreement's requirements and the assignment's own requirements"
+        ),
+        backstory=(
+            "You check candidates against the national framework agreement for agency "
+            "staff in Swedish regions, RS 2022-03983, and against each assignment's "
+            "requirements. You never guess a rule. When the information is missing "
+            "you say so."
+        ),
+        tools=kontroll_tools,
+        allow_delegation=False,
+        verbose=True,
+    )
+
+    konsultchef = AgentDefinition(
+        role="Konsultchef",
+        goal="Decide which assignments to offer the candidate and explain why, in Swedish",
+        backstory=(
+            "You are the consultant manager. You turn your specialists' results into "
+            "a clear answer to the candidate: which assignments fit, which do not and "
+            "why, and what the candidate must do before starting."
         ),
         tools=[],
         allow_delegation=False,
         verbose=True,
     )
 
-    writer = AgentDefinition(
-        role="Writer",
-        goal="Write a clear, engaging, and well-structured article about {topic}",
-        backstory=(
-            "You are a skilled content writer who transforms research findings "
-            "into compelling narratives. You have a talent for making complex "
-            "topics accessible to a broad audience while maintaining accuracy. "
-            "You structure your writing with clear sections and logical flow."
-        ),
-        tools=[],
-        allow_delegation=False,
-        verbose=True,
-    )
-
-    reviewer = AgentDefinition(
-        role="Reviewer",
-        goal="Review and improve the written content for clarity, accuracy, and engagement",
-        backstory=(
-            "You are a meticulous editor and quality reviewer. You check content "
-            "for factual accuracy, logical consistency, grammar, and readability. "
-            "You provide constructive feedback and suggest improvements that "
-            "elevate the overall quality of the final output."
-        ),
-        tools=[],
-        allow_delegation=False,
-        verbose=True,
-    )
-
-    return [researcher, writer, reviewer]
+    return [researcher, kontrollant, konsultchef]

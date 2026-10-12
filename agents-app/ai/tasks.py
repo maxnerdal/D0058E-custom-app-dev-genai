@@ -59,62 +59,66 @@ def create_task(definition: TaskDefinition, agent) -> Task:
 
 def get_tasks() -> list[TaskDefinition]:
     """
-    Return the baseline task definitions for the course.
+    Return the task definitions for the project crew.
 
-    The default pipeline consists of three sequential tasks:
-    1. Research: Gather information on the topic
-    2. Write: Create content based on research
-    3. Review: Polish and improve the written content
+    The pipeline runs in three steps, each feeding the next:
+    1. Search: assignments matching the candidate's preferences
+    2. Check: each requirement per assignment, from the agreement and the assignment
+    3. Answer: the message to the candidate
+
+    {topic} is the candidate's needs analysis.
 
     Returns:
-        List of TaskDefinition objects for the default crew pipeline.
+        List of TaskDefinition objects in pipeline order.
     """
-    research_task = TaskDefinition(
+    sok_task = TaskDefinition(
         description=(
-            "Research the topic: {topic}. "
-            "1. Identify the key concepts, trends, and important details. "
-            "2. Find relevant facts, statistics, and expert opinions. "
-            "3. Organize your findings into a structured research brief. "
-            "4. Note any areas that need further investigation."
+            "Candidate's needs analysis:\n{topic}\n\n"
+            "Search for assignments with uppdrag_sok. Give it the candidate's "
+            "geography and availability period as two dates YYYY-MM-DD. "
+            "Keep the assignments whose period lies within the candidate's "
+            "availability. Do not judge the requirements."
         ),
         expected_output=(
-            "A comprehensive research brief with key findings, "
-            "relevant facts and statistics, identified trends, "
-            "and organized source material ready for content creation."
+            "One block per matching assignment: ID, region, town, ward, period, and "
+            "the lines Krav, Önskad erfarenhet and Handlingar copied exactly from "
+            "uppdrag_sok. Then one line listing assignments left out and why."
         ),
-        agent_role="Researcher",
+        agent_role="Uppdragsresearcher",
     )
 
-    writing_task = TaskDefinition(
+    kontroll_task = TaskDefinition(
         description=(
-            "Using the research provided, write a well-structured article about {topic}. "
-            "1. Create an engaging introduction that hooks the reader. "
-            "2. Organize the body into clear sections with logical flow. "
-            "3. Include relevant facts and examples from the research. "
-            "4. Write a conclusion that summarizes key points and provides a call to action."
+            "Candidate's needs analysis:\n{topic}\n\n"
+            "For each assignment from the previous step, check:\n"
+            "A. The framework agreement RS 2022-03983: clinical experience after "
+            "registration, CPR training (HLR) and quarantine after employment in "
+            "the region (karens). Find out exactly what the agreement requires.\n"
+            "B. The assignment's own requirements (Krav).\n"
+            "Use datum_kontroll for every calculation between two dates. "
+            "Verdicts: uppfyllt, ej uppfyllt, villkorat (not met today but can be "
+            "met before the assignment starts) or oklart (information missing)."
         ),
         expected_output=(
-            "A well-written article in markdown format with clear sections, "
-            "engaging introduction, informative body paragraphs, "
-            "and a strong conclusion. Each section should have 2-3 paragraphs."
+            "Per assignment: each requirement with verdict and a short reason that "
+            "names the rule or the date calculation. Then the agreement rules you "
+            "used, quoted as you found them."
         ),
-        agent_role="Writer",
+        agent_role="Kravkontrollant",
     )
 
-    review_task = TaskDefinition(
+    svar_task = TaskDefinition(
         description=(
-            "Review the written article about {topic}. "
-            "1. Check for factual accuracy and logical consistency. "
-            "2. Improve clarity, grammar, and readability. "
-            "3. Ensure the article flows well and engages the reader. "
-            "4. Provide the final polished version ready for publication."
+            "Candidate's needs analysis:\n{topic}\n\n"
+            "Write the answer to the candidate in Swedish, based on the "
+            "requirement check. Offer only assignments without any ej uppfyllt."
         ),
         expected_output=(
-            "A polished, publication-ready article in markdown format "
-            "with improved clarity, corrected errors, and enhanced "
-            "readability. Include a brief review summary noting changes made."
+            "In Swedish: 1) Uppdrag att erbjuda, with reason. 2) Uppdrag som inte "
+            "går, with the rule that stops each one. 3) Villkor och öppna frågor: "
+            "what the candidate must arrange or answer before starting."
         ),
-        agent_role="Reviewer",
+        agent_role="Konsultchef",
     )
 
-    return [research_task, writing_task, review_task]
+    return [sok_task, kontroll_task, svar_task]
