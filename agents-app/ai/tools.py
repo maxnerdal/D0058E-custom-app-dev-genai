@@ -31,8 +31,8 @@ class UppdragSokTool(BaseTool):
     result_as_answer: bool = True
     description: str = (
         "Lista uppdrag (avrop) för legitimerade sjuksköterskor. "
-        "Input: regioner eller orter och kandidatens tillgängliga period som två datum "
-        "ÅÅÅÅ-MM-DD, t.ex. 'Norrland 2026-11-30 2027-02-28'."
+        "Input: kandidatens regioner eller orter, följda av första och sista dag "
+        "som kandidaten är tillgänglig, som två datum ÅÅÅÅ-MM-DD."
     )
 
     def _run(self, text: str) -> str:
