@@ -98,6 +98,7 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     llm_model = llm_client or LLM(
         model=_get_llm_model_string(),
         temperature=config.get("temperature", 0.7),
+        timeout=600,
     )
     tools = [TOOL_MAP[name]() for name in definition.tools]
 
