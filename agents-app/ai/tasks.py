@@ -61,10 +61,11 @@ def get_tasks() -> list[TaskDefinition]:
     """
     Return the task definitions for the project crew.
 
-    The pipeline runs in three steps, each feeding the next:
+    The pipeline runs in four steps, each feeding the next:
     1. Search: assignments matching the candidate's preferences
-    2. Check: each requirement per assignment, from the agreement and the assignment
-    3. Answer: the message to the candidate
+    2. Rules: what the agreement requires (from the knowledge base, when available)
+    3. Check: each requirement per assignment, against the rules and the assignment
+    4. Answer: the message to the candidate
 
     {topic} is the candidate's needs analysis.
 
@@ -76,33 +77,41 @@ def get_tasks() -> list[TaskDefinition]:
             "Candidate's needs analysis:\n{topic}\n\n"
             "Search for assignments with uppdrag_sok. Give it the candidate's "
             "geography and availability period as two dates YYYY-MM-DD. "
-            "Keep the assignments whose period lies within the candidate's "
-            "availability. Do not judge the requirements."
+            "Do not judge the requirements."
+        ),
+        expected_output="The assignments returned by uppdrag_sok.",
+        agent_role="Uppdragsresearcher",
+    )
+
+    avtal_task = TaskDefinition(
+        description=(
+            "Find out exactly what the framework agreement RS 2022-03983 requires on:\n"
+            "1. clinical experience after registration\n"
+            "2. CPR training (HLR)\n"
+            "3. quarantine after employment in the region (karens)\n"
+            "Ask about one requirement at a time and wait for the answer "
+            "before you ask about the next."
         ),
         expected_output=(
-            "One block per matching assignment: ID, region, town, ward, period, and "
-            "the lines Krav, Önskad erfarenhet and Handlingar copied exactly from "
-            "uppdrag_sok. Then one line listing assignments left out and why."
+            "The three rules, each quoted word for word with its section number. "
+            "If you could not find a rule, say so."
         ),
-        agent_role="Uppdragsresearcher",
+        agent_role="Kravkontrollant",
     )
 
     kontroll_task = TaskDefinition(
         description=(
             "Candidate's needs analysis:\n{topic}\n\n"
-            "For each assignment from the previous step, check:\n"
-            "A. The framework agreement RS 2022-03983: clinical experience after "
-            "registration, CPR training (HLR) and quarantine after employment in "
-            "the region (karens). Find out exactly what the agreement requires.\n"
-            "B. The assignment's own requirements (Krav).\n"
-            "Use datum_kontroll for every calculation between two dates. "
+            "Check each assignment from the search against the agreement rules from "
+            "the previous step and against the assignment's own requirements (Krav). "
+            "Use datum_kontroll for every calculation between two dates, one "
+            "calculation at a time. "
             "Verdicts: uppfyllt, ej uppfyllt, villkorat (not met today but can be "
             "met before the assignment starts) or oklart (information missing)."
         ),
         expected_output=(
             "Per assignment: each requirement with verdict and a short reason that "
-            "names the rule or the date calculation. Then the agreement rules you "
-            "used, quoted as you found them."
+            "names the rule or the date calculation."
         ),
         agent_role="Kravkontrollant",
     )
@@ -121,4 +130,4 @@ def get_tasks() -> list[TaskDefinition]:
         agent_role="Konsultchef",
     )
 
-    return [sok_task, kontroll_task, svar_task]
+    return [sok_task, avtal_task, kontroll_task, svar_task]

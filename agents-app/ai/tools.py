@@ -28,6 +28,7 @@ LANDSDELAR = {
 
 class UppdragSokTool(BaseTool):
     name: str = "uppdrag_sok"
+    result_as_answer: bool = True
     description: str = (
         "Lista uppdrag (avrop) för legitimerade sjuksköterskor. "
         "Input: regioner eller orter och kandidatens tillgängliga period som två datum "
