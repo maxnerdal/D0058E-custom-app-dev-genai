@@ -15,7 +15,7 @@ Usage:
 from dataclasses import dataclass, field
 from typing import Optional
 
-from crewai import Agent
+from crewai import LLM, Agent
 
 from ai.tools import DatumKontrollTool, RAGQueryTool, UppdragSokTool
 
@@ -95,7 +95,10 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     """
     from config import config
 
-    llm_model = llm_client or _get_llm_model_string()
+    llm_model = llm_client or LLM(
+        model=_get_llm_model_string(),
+        temperature=config.get("temperature", 0.7),
+    )
     tools = [TOOL_MAP[name]() for name in definition.tools]
 
     agent = Agent(

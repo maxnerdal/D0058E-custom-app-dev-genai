@@ -77,15 +77,14 @@ class UppdragSokTool(BaseTool):
 
 class RAGQueryTool(BaseTool):
     name: str = "rag_query"
-    result_as_answer: bool = True
     description: str = (
         "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
-        "Input: en fråga på svenska om ett avtalskrav, t.ex. "
-        "'Vilka krav ställer avtalet på konsultens kliniska erfarenhet?'."
+        "Input: en konkret fråga på svenska, t.ex. "
+        "'Hur lång uppsägningstid gäller för konsulten?'."
     )
 
     def _run(self, text: str) -> str:
-        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5}, timeout=180)
+        svar = requests.get(RAG_URL, params={"q": text, "top_k": 8}, timeout=180)
         chunkar = svar.json()["context"]
         return "\n\n".join(f"[{i}] {c}" for i, c in enumerate(chunkar, 1))
 
@@ -93,15 +92,20 @@ class RAGQueryTool(BaseTool):
 class DatumKontrollTool(BaseTool):
     name: str = "datum_kontroll"
     description: str = (
-        "Räkna månader och dagar mellan två datum. "
-        "Input: två datum i formatet ÅÅÅÅ-MM-DD, det tidigare först."
+        "Räkna månader och dagar från ett datum till ett eller flera senare datum. "
+        "Input: datum i formatet ÅÅÅÅ-MM-DD, utgångsdatumet först, "
+        "t.ex. '2026-01-15 2026-12-01 2027-01-04'."
     )
 
     def _run(self, text: str) -> str:
-        datum = re.findall(r"\d{4}-\d{2}-\d{2}", text)
+        datum = [date.fromisoformat(d) for d in re.findall(r"\d{4}-\d{2}-\d{2}", text)]
         if len(datum) < 2:
-            return "Ange två datum i formatet ÅÅÅÅ-MM-DD, det tidigare först."
-        d1, d2 = sorted(date.fromisoformat(d) for d in datum[:2])
+            return "Ange minst två datum i formatet ÅÅÅÅ-MM-DD, utgångsdatumet först."
+        return "\n".join(self._mellan(datum[0], d) for d in datum[1:])
+
+    @staticmethod
+    def _mellan(d1: date, d2: date) -> str:
+        d1, d2 = sorted((d1, d2))
         manader = (d2.year - d1.year) * 12 + (d2.month - d1.month) - (d2.day < d1.day)
         ar, man = divmod(d1.month - 1 + manader, 12)
         ar, man = d1.year + ar, man + 1
