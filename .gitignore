@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.running_pids
+*.log
+rag-app/data/chromadb/
+rag-app/data/rag_memory_db/
+.DS_Store

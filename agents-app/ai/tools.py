@@ -1,0 +1,91 @@
+"""Custom tool definitions for the agents app.
+
+Tools extend agent capabilities beyond pure text generation.
+In Task 3.5, you will implement custom tools here.
+
+A tool needs:
+- name: identifier for registration
+- description: tells the agent when/how to use it (the agent reads this!)
+- run(input: str) -> str: executes logic and returns text result
+"""
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+import requests
+from crewai.tools import BaseTool
+
+UPPDRAG_PATH = Path(__file__).resolve().parent.parent / "data" / "uppdrag.json"
+RAG_URL = "http://localhost:8002/api/query"
+
+
+class UppdragSokTool(BaseTool):
+    name: str = "uppdrag_sok"
+    description: str = (
+        "Lista uppdrag (avrop) för legitimerade sjuksköterskor. "
+        "Input: kandidatens önskemål som text, t.ex. regioner och period."
+    )
+
+    def _run(self, text: str) -> str:
+        uppdrag = json.loads(UPPDRAG_PATH.read_text(encoding="utf-8"))
+
+        platser = {u["region"] for u in uppdrag} | {u["ort"] for u in uppdrag}
+        valda = [p for p in platser if p.lower() in text.lower()]
+        if valda:
+            uppdrag = [u for u in uppdrag if u["region"] in valda or u["ort"] in valda]
+
+        datum = re.findall(r"\d{4}-\d{2}-\d{2}", text)
+        if len(datum) >= 2:
+            start, slut = datum[0], datum[1]
+            uppdrag = [u for u in uppdrag
+                       if u["period"]["start"] <= slut and start <= u["period"]["slut"]]
+
+        if not uppdrag:
+            return f"Inga uppdrag matchar: {text}"
+        return "\n\n".join(self._format(u) for u in uppdrag)
+
+    @staticmethod
+    def _format(u: dict) -> str:
+        def lista(v):
+            return "; ".join(v) if v else "–"
+
+        pass_ = ", ".join(f"{typ} {mangd}" for typ, mangd in u["schema"]["passtyper"].items())
+        strikt = "ja" if u["schema"]["strikt_radbaserad"] else "nej"
+        return (
+            f"{u['id']}: {u['region']}, {u['ort']} – {u['avdelning']}\n"
+            f"  Period: {u['period']['start']}–{u['period']['slut']}, {u['timmar_totalt']} h\n"
+            f"  Pass: {pass_}. Strikt radbaserad: {strikt}\n"
+            f"  Krav: journalsystem {u['krav_journalsystem'] or '–'}; "
+            f"erfarenhet {lista(u['krav_erfarenhet'])}; HLR {u['krav_hlr'] or '–'}; "
+            f"övrigt {lista(u['krav_ovrigt'])}\n"
+            f"  Önskad erfarenhet: {lista(u['onskad_erfarenhet'])}\n"
+            f"  Handlingar: {lista(u['handlingar'])}"
+        )
+
+
+class RAGQueryTool(BaseTool):
+    name: str = "rag_query"
+    description: str = (
+        "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
+        "Input: en fråga på svenska om ett avtalskrav."
+    )
+
+    def _run(self, text: str) -> str:
+        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5}, timeout=180)
+        chunkar = svar.json()["context"]
+        return "\n\n".join(f"[{i}] {c}" for i, c in enumerate(chunkar, 1))
+
+
+class DatumKontrollTool(BaseTool):
+    name: str = "datum_kontroll"
+    description: str = (
+        "Räkna hela månader mellan två datum. "
+        "Input: två datum i formatet ÅÅÅÅ-MM-DD, det tidigare först."
+    )
+
+    def _run(self, text: str) -> str:
+        d1, d2 = [date.fromisoformat(d) for d in re.findall(r"\d{4}-\d{2}-\d{2}", text)[:2]]
+        manader = (d2.year - d1.year) * 12 + (d2.month - d1.month) - (d2.day < d1.day)
+        return f"{manader} hela månader mellan {d1} och {d2}."

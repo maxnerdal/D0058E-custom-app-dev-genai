@@ -1,0 +1,998 @@
+[
+  {
+    "id": "U01",
+    "region": "Jämtland Härjedalen",
+    "ort": "Östersund",
+    "zon": 2,
+    "avdelning": "Medicinenheten Östersunds sjukhus (blod, lunga, mage-tarm, njure)",
+    "verksamhetsbeskrivning": "Medicinavdelning med upp till 28 vårdplatser (7 patienter per vårdlag) inom blodsjukdomar/lymfom, lungsjukdomar, mage-tarm/lever och njursjukdomar. Akuta och planerade inläggningar. Placering varierar efter behov, konsulten kan omfördelas inom medicinområdet och handleda studenter.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-12-03",
+      "slut": "2026-12-30",
+      "veckor": "v49–v53"
+    },
+    "timmar_totalt": 78,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "78 h / 10 pass"
+      },
+      "passtyper": {
+        "dag 07:00–15:00/15:30": "8 pass",
+        "kväll 13:45–21:30": "2 pass"
+      },
+      "kommentar": "Dagtungt, över jul"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": null,
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "Aktiverat ordinarie SITHS-kort"
+    ],
+    "onskad_erfarenhet": [
+      "Medicinsk akutvårdsavdelning, allmän internmedicin",
+      "Läkemedel iv, blodtransfusioner, centrala infarter",
+      "Minst en av: blod (hematologi), mage (ascites, levercirros, IBD), njure (dialys, PD-maskin), lunga (Optiflow, pleuradrän, Bilevel, trakeostomivård, artärgaser)",
+      "LINK, Cosmic, NOVA"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "Erfarenhet av Cosmic"
+    ],
+    "introduktion": "2 h arbetsplatsintro + 16 h klinisk intro",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U02",
+    "region": "Jämtland Härjedalen",
+    "ort": "Östersund",
+    "zon": 2,
+    "avdelning": "Neuro- och strokeavdelningen",
+    "verksamhetsbeskrivning": "Akut slutenvårdsavdelning för TIA, stroke och övrig neurologi (MS, Parkinson, ALS, hjärntumörer), 14–19 vårdplatser. Ansvarar för regionens Rädda Hjärnan-larm. Patientansvarig sjuksköterska har 6–7 patienter i team med undersköterskor. Digital patientöversikt via NOVA Ward på surfplatta. Konsulten kan omfördelas till andra medicinska enheter och kan behöva handleda studenter.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2027-01-04",
+      "slut": "2027-02-21",
+      "veckor": "v1–v7"
+    },
+    "timmar_totalt": 272,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "272 h / 34 pass"
+      },
+      "passtyper": {
+        "kväll 13:00–21:30": "27 pass",
+        "dag 06:45–15:15": "7 pass"
+      },
+      "kommentar": "Kvällstungt, dag/kväll/natt/helg förekommer på enheten"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": null,
+    "krav_erfarenhet": [
+      "Minst 6 mån på sjukhus, slutenvårdsavdelning, inom senaste 8 åren",
+      "Medicinteknisk utrustning: infusions-/sprutpump, bladderscan, EKG, sond, CVK, PVK-sättning, assistera vid lumbalpunktion; SBAR",
+      "Ska efter introduktion självständigt kunna bära Rädda Hjärnan-larmet (trombolys, Metalyse)"
+    ],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [],
+    "onskad_erfarenhet": [
+      "Cosmic (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "Erfarenhet av Cosmic"
+    ],
+    "introduktion": "2 h arbetsplatsintro + 16 h klinisk intro",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U03",
+    "region": "Norrbotten",
+    "ort": "Gällivare",
+    "zon": 3,
+    "avdelning": "Avd G7 Elektiv vård Ortopedi kirurgi urologi medicin, Gällivare sjukhus",
+    "verksamhetsbeskrivning": "Vårdavdelning med 12 vårdplatser, akut och planerad verksamhet inom kirurgi, ortopedi och urologi. Sedvanliga sjuksköterskeuppgifter på vårdavdelning.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-30",
+      "slut": "2027-02-07",
+      "veckor": "v49–v5"
+    },
+    "timmar_totalt": 484,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:45": "246,5 h (29 pass)",
+        "kväll 13:45–21:45": "217,5 h (29 pass)",
+        "natt 21:15–07:15": "20 h (2 pass)"
+      },
+      "kommentar": "Dag och kväll, nästan inga nätter"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": null,
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "Bindande anbudssvar"
+    ],
+    "onskad_erfarenhet": [
+      "VAS (börkrav)",
+      "Cosmic (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "Erfarenhet av VAS",
+      "Erfarenhet av Cosmic"
+    ],
+    "introduktion": "16 h för ny konsult",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U04",
+    "region": "Norrbotten",
+    "ort": "Luleå",
+    "zon": 2,
+    "avdelning": "Avdelning 41 Strokeenhet Sunderby sjukhus",
+    "verksamhetsbeskrivning": "Neurorehab och strokeenhet som växlar mellan planerad rehabilitering och akuta insatser (trombolys, strokeövervakning, svårt sjuka patienter). Sedvanliga sjuksköterskeuppgifter inklusive arbetsledning av vårdteamet.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-10-26",
+      "slut": "2026-12-07",
+      "veckor": "v44–v50"
+    },
+    "timmar_totalt": 152,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 07:00–15:30": "56 h (7 pass)",
+        "kväll 13:30–22:00": "96 h (12 pass)"
+      },
+      "kommentar": "Akut avrop, kvarvarande behov. Schemat ska följa arbetstidsreglerna (dygnsbryt 19:00, veckobryt onsdag 19:00)"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": null,
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "Bindande anbudssvar"
+    ],
+    "onskad_erfarenhet": [
+      "Cosmic (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "Erfarenhet av Cosmic"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U05",
+    "region": "Stockholm",
+    "ort": "Sollentuna",
+    "zon": 1,
+    "avdelning": "SLSO, Norrvikens vårdcentral (primärvård)",
+    "verksamhetsbeskrivning": "Vårdcentral i primärvården. Telefonrådgivning via TeleQ och digitala kontakter via Alltid öppet. Alla patientkategorier, inklusive barn.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-10-19",
+      "slut": "2026-10-28",
+      "veckor": "v43–v44"
+    },
+    "timmar_totalt": 51.5,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "51,5 h / 6 pass"
+      },
+      "passtyper": {
+        "dag 07:30–17:45 / 07:45–16:30": "6 pass"
+      },
+      "kommentar": "Enbart dagtid vardagar"
+    },
+    "tilldelning": "Fyllnadsgrad 50 %, kontinuitet 50 %",
+    "krav_journalsystem": "TakeCare",
+    "krav_erfarenhet": [
+      "TeleQ",
+      "Ska kunna behandla alla patientkategorier"
+    ],
+    "krav_hlr": "HLR-S och HLR-A, både vuxen och barn",
+    "krav_ovrigt": [
+      "Vaccinerad mot covid-19, mässling, hepatit B, röda hund",
+      "SITHS nivå 3 med tilläggscertifikat",
+      "Endast en konsult per pass",
+      "Avropssvar bindande t.o.m. 2026-10-16"
+    ],
+    "onskad_erfarenhet": [
+      "2+ år inom vårdcentral (börkrav)",
+      "Alltid öppet-appen (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser från de 2 senaste uppdragen/anställningarna",
+      "överenskommelse",
+      "kontinuitetsbevis"
+    ],
+    "borkrav": [
+      "2+ år inom vårdcentral",
+      "Alltid öppet-appen"
+    ],
+    "introduktion": "Upp till 2 h arbetsplatsintro + 16 h klinisk, ej ersatt",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U06",
+    "region": "Stockholm",
+    "ort": "Stockholm",
+    "zon": 1,
+    "avdelning": "SLSO, Centrum för reumatologi (mottagning)",
+    "verksamhetsbeskrivning": "Reumatologisk specialistöppenvård, främst infusionsverksamhet: läkemedelsinfusioner, hantering av infusionsreaktioner, provtagning, patientrådgivning samt telefonrådgivning (TeleQ, Alltid öppet).",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-02",
+      "slut": "2026-11-30",
+      "veckor": "v45–v49"
+    },
+    "timmar_totalt": 144.5,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "144,5 h / 17 pass"
+      },
+      "passtyper": {
+        "dag 07:30–16:30": "17 pass"
+      },
+      "kommentar": "Enbart dagtid vardagar (mottagning)"
+    },
+    "tilldelning": "Kontinuitet 50 %, fyllnadsgrad 50 %",
+    "krav_journalsystem": "TakeCare",
+    "krav_erfarenhet": [
+      "Ska kunna behandla alla patientkategorier"
+    ],
+    "krav_hlr": "HLR-S Vuxen och HLR-A Vuxen",
+    "krav_ovrigt": [
+      "Vaccinerad mot covid-19, hepatit B, mässling, röda hund",
+      "SITHS nivå 3 med tilläggscertifikat",
+      "Endast en konsult per pass",
+      "Avropssvar bindande t.o.m. 2026-10-17"
+    ],
+    "onskad_erfarenhet": [
+      "5+ års erfarenhet (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser från de 2 senaste uppdragen/anställningarna",
+      "överenskommelse",
+      "kontinuitetsbevis"
+    ],
+    "borkrav": [
+      "5+ års erfarenhet"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U07",
+    "region": "Uppsala",
+    "ort": "Uppsala",
+    "zon": 1,
+    "avdelning": "Akademiska sjukhuset, Kirurgavdelning 70 D",
+    "verksamhetsbeskrivning": "Högspecialiserad vård inom kolorektal-, endokrin- och akutkirurgi, både planerade och akuta operationer. Ett av fyra sjukhus med nationell högspecialiserad vård (HIPEC) för spridd bukhinnecancer. Akuta patienter med t.ex. kolecystit, pankreatit, ileus, GI-blödning och trauma. Arbetar med Fundamentals of Care. Kräver vana vid svårt sjuka kirurgiska patienter.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-30",
+      "slut": "2027-03-07",
+      "veckor": "v49–v9"
+    },
+    "timmar_totalt": 399.75,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "400 h / 39 pass"
+      },
+      "passtyper": {
+        "natt 21:00–07:15": "39 pass"
+      },
+      "kommentar": "Enbart nattpass. Hela schemaraden krävs (max 2 vetodagar). Första passet är inskolning"
+    },
+    "tilldelning": "Kontinuitet 80 %, fyllnadsgrad 20 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [
+      "Kirurgisk vård (bukkirurgi)",
+      "EDA/PCA-pumpar (Cadd Solis)"
+    ],
+    "krav_hlr": null,
+    "krav_ovrigt": [
+      "Hel schemarad, max 2 vetodagar",
+      "Godkänner förflyttning inom verksamhetsområdet"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferens(er)",
+      "SITHS-kort",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Underlag för kontinuitet (avd 70E, 70C, 70D, 50C accepteras)"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U08",
+    "region": "Värmland",
+    "ort": "Torsby",
+    "zon": 3,
+    "avdelning": "Vårdavdelning 63 Sjukhuset Torsby",
+    "verksamhetsbeskrivning": "Litet sjukhus utan kliniker med 3 vårdavdelningar (kirurgi, ortopedi, medicin). Tar emot alla akuta patienter, som fördelas så långt det går per inriktning.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-02",
+      "slut": "2027-01-03",
+      "veckor": "v45–v53"
+    },
+    "timmar_totalt": 457,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:15": "112 h",
+        "kväll 13:30–21:45": "155 h",
+        "natt 21:00–07:00": "190 h"
+      },
+      "kommentar": "Tyngdpunkt kväll och natt under jul och nyår (v52–v53)"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic, självständigt i R8.3 eller senare",
+    "krav_erfarenhet": [],
+    "krav_hlr": null,
+    "krav_ovrigt": [],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferens(er)",
+      "SITHS-kort nivå 3, aktivt vid start",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "IVO-tillsynsärenden om sådana finns"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U09",
+    "region": "Västerbotten",
+    "ort": "Lycksele",
+    "zon": 3,
+    "avdelning": "Rehabilitering och strokeavdelning Lycksele",
+    "verksamhetsbeskrivning": "16 vårdplatser med strokeenhet (akutskede enligt nationella riktlinjer) och allmän rehabilitering (ortopedi, vård i livets slutskede). Mån–fre 4–6 platser för proteskirurgi. Teamarbete med paramedicin, obruten vårdkedja.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-12-01",
+      "slut": "2026-12-25",
+      "veckor": "v49–v52"
+    },
+    "timmar_totalt": 49.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:30": "41,3 h (5 pass)",
+        "kväll 13:15–22:00": "8,3 h (1 pass)"
+      },
+      "kommentar": "Korttidsuppdrag, 6 pass, dagtungt"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic (SUSSA-regionernas konfiguration)",
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "SITHS-kort"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "SITHS-kortnummer"
+    ],
+    "introduktion": "2 h arbetsplatsintro + upp till 16 h klinisk",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U10",
+    "region": "Västerbotten",
+    "ort": "Skellefteå",
+    "zon": 3,
+    "avdelning": "Medicinsk och geriatrisk klinik Skellefteå",
+    "verksamhetsbeskrivning": "Klinik med fyra vårdavdelningar med internmedicinsk och geriatrisk profil, medicinsk och geriatrisk akutsjukvård, plus mottagningar och dialys. Konsulten ska kunna tjänstgöra på alla öppna avdelningar. Under jul och nyår en sjuksköterska per pass på den geriatriska enheten.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-30",
+      "slut": "2027-02-19",
+      "veckor": "v49–v7"
+    },
+    "timmar_totalt": 807.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 07:00–15:00": "145 h (20 pass)",
+        "kväll 14:00–21:45": "362,5 h (50 pass)",
+        "natt 21:15–07:15": "300 h (30 pass)"
+      },
+      "kommentar": "Kvälls- och natttungt, helger ingår. Presentera enligt ATL (36 h veckovila, 11 h dygnsvila)"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic (SUSSA-regionernas konfiguration)",
+    "krav_erfarenhet": [
+      "Telemetri (hjärtövervakning), minst 6 mån"
+    ],
+    "krav_hlr": "HLR-S Vuxen och HLR-S Barn",
+    "krav_ovrigt": [
+      "Tjänstgöring på alla öppna vårdavdelningar",
+      "Bindande anbudssvar"
+    ],
+    "onskad_erfarenhet": [
+      "Akutsjukvård senaste 3 åren",
+      "Geriatrik, BPSD minst 6 mån (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse med tillgängliga veckor och pass"
+    ],
+    "borkrav": [
+      "BPSD minst 6 mån",
+      "SITHS-kortnummer",
+      "Personbevis för reseschablon"
+    ],
+    "introduktion": "2 h arbetsplatsintro + 16 h klinisk intro",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U11",
+    "region": "Västerbotten",
+    "ort": "Umeå",
+    "zon": 2,
+    "avdelning": "Ortopedi Umeå",
+    "verksamhetsbeskrivning": "Ortopedisk vårdavdelning för patienter från 18 år före och efter ortopediskt trauma, ortopedisk kirurgi och ryggkirurgi, dygnet runt. Del av Rörelseorganens centrum Västerbotten.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-10-12",
+      "slut": "2026-11-26",
+      "veckor": "v42–v48"
+    },
+    "timmar_totalt": 199.25,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:45": "110,5 h (13 pass)",
+        "kväll 13:30–21:45": "38,8 h (5 pass)",
+        "natt 21:00–07:00": "50 h (5 pass)"
+      },
+      "kommentar": "Dagtungt. Presentation ska följa arbetstidslagen (ATL)"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic (SUSSA-regionernas konfiguration)",
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "SITHS nivå 3",
+      "Bindande anbudssvar"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse med tillgängliga veckor och pass"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "SITHS-kortnummer"
+    ],
+    "introduktion": "2 h arbetsplatsintro + 16 h klinisk intro",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U12",
+    "region": "Västerbotten",
+    "ort": "Umeå",
+    "zon": 2,
+    "avdelning": "Ortopedi Umeå",
+    "verksamhetsbeskrivning": "Ortopedisk vårdavdelning för patienter från 18 år före och efter ortopediskt trauma, ortopedisk kirurgi och ryggkirurgi, dygnet runt. Del av Rörelseorganens centrum Västerbotten.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-30",
+      "slut": "2027-02-20",
+      "veckor": "v49–v7"
+    },
+    "timmar_totalt": 700.25,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:30": "297 h (36 pass)",
+        "kväll 13:30–21:45": "333 h (43 pass)",
+        "natt 21:00–07:00": "70 h (7 pass)"
+      },
+      "kommentar": "Dag och kväll, få nätter. Veckobryt söndag 19:00. Presentation ska följa ATL"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic (SUSSA-regionernas konfiguration)",
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "SITHS nivå 3",
+      "Bindande anbudssvar"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "SITHS-kort",
+      "överenskommelse med tillgängliga veckor och pass"
+    ],
+    "borkrav": [
+      "Personbevis för reseschablon",
+      "SITHS-kortnummer"
+    ],
+    "introduktion": "Arbetsplats- och klinisk intro utifrån erfarenhet",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U13",
+    "region": "Västernorrland",
+    "ort": "Sollefteå",
+    "zon": 3,
+    "avdelning": "Medicinavdelning 16 Sollefteå",
+    "verksamhetsbeskrivning": "Allmänmedicinsk vårdavdelning med inriktning mot kardiologi och strokevård, vård dygnet runt. Tjänstgöring varannan helg.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-02",
+      "slut": "2026-11-09",
+      "veckor": "v45–v46"
+    },
+    "timmar_totalt": 31.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:30": "16,5 h (2 pass)",
+        "kväll 13:30–21:30": "15 h (2 pass)"
+      },
+      "kommentar": "Korttidsuppdrag, 4 pass"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen",
+    "krav_ovrigt": [
+      "Endast en konsult per pass"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "kopia på ordinarie SITHS-kort",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Underleverantör ja/nej",
+      "Personbevis ≤ 3 mån för reseschablon"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U14",
+    "region": "Västernorrland",
+    "ort": "Örnsköldsvik",
+    "zon": 3,
+    "avdelning": "MAVA hjärtavdelning Örnsköldsvik",
+    "verksamhetsbeskrivning": "Medicinavdelning 1 med i första hand allmänmedicinska patienter och patienter med hjärtsjukdomar. Fokus på snabb utredning och behandling.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-10-26",
+      "slut": "2026-10-31",
+      "veckor": "v44"
+    },
+    "timmar_totalt": 22.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:30–14:30": "7,5 h (1 pass)",
+        "kväll 13:30–21:30": "15 h (2 pass)"
+      },
+      "kommentar": "Korttidsuppdrag, 3 pass"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-A Vuxen",
+    "krav_ovrigt": [
+      "Endast en konsult per pass"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "kopia på ordinarie SITHS-kort",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Underleverantör ja/nej",
+      "Personbevis ≤ 3 mån för reseschablon"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U15",
+    "region": "Västernorrland",
+    "ort": "Örnsköldsvik",
+    "zon": 3,
+    "avdelning": "Hematologi och Njuravdelning Örnsköldsvik",
+    "verksamhetsbeskrivning": "Medicinavdelning 2 med hematologisk och njurmedicinsk inriktning, även allmänmedicinska patienter. Teamarbete med undersköterskor, läkare och vid behov paramedicin. Ansvarig sjuksköterska kan ta kontakter med kommun och primärvård.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-30",
+      "slut": "2027-02-20",
+      "veckor": "v49–v7"
+    },
+    "timmar_totalt": 676.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": {
+        "rad 1": "15 h / 2 pass",
+        "rad 2": "46 h / 6 pass",
+        "rad 3": "106 h / 11 pass",
+        "rad 4": "75 h / 8 pass",
+        "rad 5": "61 h / 8 pass",
+        "rad 6": "105 h / 14 pass",
+        "rad 7": "90 h / 12 pass",
+        "rad 8": "80 h / 8 pass",
+        "rad 9": "98,5 h / 10 pass"
+      },
+      "passtyper": {
+        "natt 21:00–07:00": "32 pass",
+        "kväll 13:30–21:30": "25 pass",
+        "dag 06:45–14:30/16:00": "22 pass"
+      },
+      "kommentar": "Rullande dag/kväll/natt, varannan helg. 9 korta rader, nattungt"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": null,
+    "krav_erfarenhet": [],
+    "krav_hlr": "HLR-S Vuxen och HLR-A Vuxen",
+    "krav_ovrigt": [
+      "Endast en konsult per pass"
+    ],
+    "onskad_erfarenhet": [
+      "2+ år inom njurmedicin (börkrav)",
+      "Cosmic (börkrav)"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "kopia på ordinarie SITHS-kort",
+      "2 chefsreferenser ≤ 6 mån från de 2 senaste avslutade uppdragen",
+      "överenskommelse"
+    ],
+    "borkrav": [
+      "Underleverantör ja/nej",
+      "Personbevis ≤ 3 mån för reseschablon",
+      "2+ år inom njurmedicin",
+      "Erfarenhet av Cosmic"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U16",
+    "region": "Västmanland",
+    "ort": "Köping",
+    "zon": 1,
+    "avdelning": "Avd 2 Köping",
+    "verksamhetsbeskrivning": "Vårdavdelning för akut stroke, rehabilitering, ortopedisk rehabilitering och geriatrik.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-12-14",
+      "slut": "2027-01-24",
+      "veckor": "v51–v3"
+    },
+    "timmar_totalt": 690,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "174,5 h / 24 pass",
+        "rad 2": "188,5 h / 26 pass",
+        "rad 3": "138,3 h / 19 pass",
+        "rad 4": "108,8 h / 15 pass",
+        "rad 5": "80 h / 8 pass"
+      },
+      "passtyper": {
+        "dag 06:45–14:30": "49 pass",
+        "kväll 13:30/14:00–21:45": "35 pass",
+        "natt 21:10–07:10": "8 pass"
+      },
+      "kommentar": "5 konsultrader över jul och nyår, dagtungt"
+    },
+    "tilldelning": "Fyllnadsgrad 90 %, kontinuitet 10 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [
+      "2+ år inom avropande enhets vårdområde (stroke, rehabilitering, geriatrik)"
+    ],
+    "krav_hlr": "HLR-S Vuxen, giltigt intyg bifogas",
+    "krav_ovrigt": [
+      "SITHS nivå 3"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferenser",
+      "HLR-intyg",
+      "bindande överenskommelse"
+    ],
+    "borkrav": [
+      "Kontinuitetsunderlag om kontinuitet åberopas"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U17",
+    "region": "Västmanland",
+    "ort": "Västerås",
+    "zon": 1,
+    "avdelning": "Palliativa avdelningen Västerås",
+    "verksamhetsbeskrivning": "Specialiserad palliativ slutenvårdsavdelning med 12 vårdplatser för patienter från 18 år oavsett diagnos. Helhetsvård (fysisk, psykisk, social, existentiell): symtomlindring, läkemedelshantering, stödsamtal och omvårdnad i team.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-12-14",
+      "slut": "2027-01-24",
+      "veckor": "v51–v3"
+    },
+    "timmar_totalt": 168,
+    "schema": {
+      "strikt_radbaserad": true,
+      "rader": {
+        "rad 1": "168 h / 21 pass"
+      },
+      "passtyper": {
+        "kväll 13:30–22:00": "12 pass",
+        "dag 07:00–15:30": "9 pass"
+      },
+      "kommentar": "Dag och kväll över jul och nyår"
+    },
+    "tilldelning": "Fyllnadsgrad 90 %, kontinuitet 10 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [
+      "2+ år inom palliativ vård (avropande enhets vårdområde)"
+    ],
+    "krav_hlr": "HLR-S Vuxen, giltigt intyg bifogas",
+    "krav_ovrigt": [
+      "SITHS nivå 3"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferenser",
+      "HLR-intyg",
+      "bindande överenskommelse"
+    ],
+    "borkrav": [
+      "Kontinuitetsunderlag om kontinuitet åberopas"
+    ],
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U18",
+    "region": "Västra Götaland",
+    "ort": "Kungälv",
+    "zon": 1,
+    "avdelning": "Sjukhusen i väster, Akutmottagning Kungälv",
+    "verksamhetsbeskrivning": "Akutmottagning dygnet runt för svårt sjuka patienter från 16 år inom invärtesmedicin, kirurgi, ortopedi, urologi och geriatrik/rehabilitering. Inga barn under 16 år.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-01",
+      "slut": "2026-11-30",
+      "veckor": "v44–v49"
+    },
+    "timmar_totalt": 399,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "dag 06:45–15:00/16:00, 10:00–18:00": "157 h (19 pass)",
+        "kväll 14:00/14:30–22:00": "232,5 h (31 pass)",
+        "natt 21:30–07:00": "9,5 h (1 pass)"
+      },
+      "kommentar": "Kvällstungt"
+    },
+    "tilldelning": "Fyllnadsgrad 50 %, kontinuitet 50 % (omvänd utvärderingsmodell)",
+    "krav_journalsystem": "Melior",
+    "krav_erfarenhet": [],
+    "krav_hlr": "S-HLR Vuxen",
+    "krav_ovrigt": [],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferens(er)",
+      "SITHS-kort"
+    ],
+    "borkrav": [
+      "Kontinuitetsunderlag"
+    ],
+    "introduktion": "Upp till 2 h arbetsplatsintro + 16 h klinisk, ej ersatt",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U19",
+    "region": "Västra Götaland",
+    "ort": "Skövde",
+    "zon": 2,
+    "avdelning": "Skaraborgs Sjukhus, Akutmottagning Skövde",
+    "verksamhetsbeskrivning": "Akutmottagning dygnet runt för alla specialiteter inklusive barn. Teamarbete, ibland larm för de svårast sjuka. Tidigare traumaerfarenhet önskvärd.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-10-14",
+      "slut": "2026-10-22",
+      "veckor": "v42–v43"
+    },
+    "timmar_totalt": 48.5,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": null,
+      "passtyper": {
+        "kväll 12:00–22:00": "18,5 h (2 pass)",
+        "natt 21:15–07:15": "30 h (3 pass)"
+      },
+      "kommentar": "Korttidsuppdrag, 5 pass"
+    },
+    "tilldelning": "Kontinuitet 95 %, fyllnadsgrad 5 % (omvänd utvärderingsmodell)",
+    "krav_journalsystem": "Melior (även Elvis)",
+    "krav_erfarenhet": [
+      "Akutmottagning och/eller akutsjukvård"
+    ],
+    "krav_hlr": "S-HLR Vuxen",
+    "krav_ovrigt": [
+      "SITHS nivå 3"
+    ],
+    "onskad_erfarenhet": [
+      "Trauma"
+    ],
+    "handlingar": [
+      "CV",
+      "HOSP ≤ 6 mån",
+      "IVO ≤ 6 mån",
+      "chefsreferens(er)",
+      "SITHS-kort"
+    ],
+    "borkrav": [
+      "Kontinuitetsunderlag"
+    ],
+    "introduktion": "Upp till 2 h arbetsplatsintro + 16 h klinisk, ej ersatt",
+    "avtal": "RS 2022-03983 gäller"
+  },
+  {
+    "id": "U20",
+    "region": "Östergötland",
+    "ort": "Linköping",
+    "zon": 1,
+    "avdelning": "Infektionskliniken avd. D97 Infektion US",
+    "verksamhetsbeskrivning": "Akut infektionsvårdavdelning med 19 vårdplatser i tre vårdlag, varav ett med mer omvårdnadskomplexa patienter (efter IVA, septiska från akuten) med monitorövervakning. Parvård: en sjuksköterska och en till två undersköterskor per vårdlag.",
+    "yrke": "Leg. sjuksköterska",
+    "period": {
+      "start": "2026-11-02",
+      "slut": "2027-01-31",
+      "veckor": "v45–v4"
+    },
+    "timmar_totalt": 1403,
+    "schema": {
+      "strikt_radbaserad": false,
+      "rader": {
+        "rad 1": "527 h / 64 pass",
+        "rad 4": "457 h / 57 pass",
+        "rad 7": "419 h / 43 pass"
+      },
+      "passtyper": {
+        "dag 06:45–15:30": "76 pass",
+        "kväll 13:30–21:30": "56 pass",
+        "natt 20:45–07:00": "32 pass"
+      },
+      "kommentar": "3 konsultrader"
+    },
+    "tilldelning": "Fyllnadsgrad 100 %, kontinuitet 0 %",
+    "krav_journalsystem": "Cosmic",
+    "krav_erfarenhet": [
+      "1+ år inom infektionsavdelning"
+    ],
+    "krav_hlr": "A-HLR Vuxen",
+    "krav_ovrigt": [
+      "Anbud måste täcka minst 80 % per schemarad",
+      "Hälsokrav: vaccinerad/immun mot covid-19, mässling, hepatit B, röda hund",
+      "Utdrag ur belastningsregistret i obrutet kuvert första dagen"
+    ],
+    "onskad_erfarenhet": [],
+    "handlingar": [
+      "CV på svenska",
+      "HOSP ≤ 6 mån (Socialstyrelsens format)",
+      "IVO ≤ 6 mån inkl. alla ärenden",
+      "2 chefsreferenser från de 2 senaste uppdragen/anställningarna",
+      "kopia på ordinarie SITHS-kort nivå 3",
+      "bindande överenskommelse",
+      "A-HLR-intyg eller bokat datum"
+    ],
+    "borkrav": [
+      "Underleverantör ja/nej",
+      "Kontinuitetsredovisning om kontinuitet åberopas"
+    ],
+    "introduktion": "2 h arbetsplatsintro + 16 h klinisk intro",
+    "avtal": "RS 2022-03983 gäller"
+  }
+]
