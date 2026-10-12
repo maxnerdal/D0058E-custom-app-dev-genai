@@ -9,6 +9,7 @@ A tool needs:
 - run(input: str) -> str: executes logic and returns text result
 """
 
+import calendar
 import json
 import re
 from datetime import date
@@ -20,19 +21,27 @@ from crewai.tools import BaseTool
 UPPDRAG_PATH = Path(__file__).resolve().parent.parent / "data" / "uppdrag.json"
 RAG_URL = "http://localhost:8002/api/query"
 
+LANDSDELAR = {
+    "norrland": ["Norrbotten", "Västerbotten", "Jämtland Härjedalen", "Västernorrland", "Gävleborg"],
+}
+
 
 class UppdragSokTool(BaseTool):
     name: str = "uppdrag_sok"
     description: str = (
         "Lista uppdrag (avrop) för legitimerade sjuksköterskor. "
-        "Input: kandidatens önskemål som text, t.ex. regioner och period."
+        "Input: regioner eller orter och kandidatens tillgängliga period som två datum "
+        "ÅÅÅÅ-MM-DD, t.ex. 'Norrland 2026-11-30 2027-02-28'."
     )
 
     def _run(self, text: str) -> str:
         uppdrag = json.loads(UPPDRAG_PATH.read_text(encoding="utf-8"))
 
         platser = {u["region"] for u in uppdrag} | {u["ort"] for u in uppdrag}
-        valda = [p for p in platser if p.lower() in text.lower()]
+        valda = [p for p in platser if p.split()[0].lower() in text.lower()]
+        for landsdel, regioner in LANDSDELAR.items():
+            if landsdel in text.lower():
+                valda += regioner
         if valda:
             uppdrag = [u for u in uppdrag if u["region"] in valda or u["ort"] in valda]
 
@@ -69,11 +78,13 @@ class RAGQueryTool(BaseTool):
     name: str = "rag_query"
     description: str = (
         "Sök i avtalet RS 2022-03983 och dess kravspecifikation. "
-        "Input: en fråga på svenska om ett avtalskrav."
+        "Input: en fråga på svenska om ett avtalskrav, t.ex. "
+        "'Vilka krav ställer avtalet på konsultens kliniska erfarenhet?'. "
+        "Ställ en fråga per krav."
     )
 
     def _run(self, text: str) -> str:
-        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5}, timeout=180)
+        svar = requests.get(RAG_URL, params={"q": text, "top_k": 5, "generate": 0}, timeout=180)
         chunkar = svar.json()["context"]
         return "\n\n".join(f"[{i}] {c}" for i, c in enumerate(chunkar, 1))
 
@@ -81,11 +92,19 @@ class RAGQueryTool(BaseTool):
 class DatumKontrollTool(BaseTool):
     name: str = "datum_kontroll"
     description: str = (
-        "Räkna hela månader mellan två datum. "
+        "Räkna månader och dagar mellan två datum. "
         "Input: två datum i formatet ÅÅÅÅ-MM-DD, det tidigare först."
     )
 
     def _run(self, text: str) -> str:
-        d1, d2 = [date.fromisoformat(d) for d in re.findall(r"\d{4}-\d{2}-\d{2}", text)[:2]]
+        datum = re.findall(r"\d{4}-\d{2}-\d{2}", text)
+        if len(datum) < 2:
+            return "Ange två datum i formatet ÅÅÅÅ-MM-DD, det tidigare först."
+        d1, d2 = sorted(date.fromisoformat(d) for d in datum[:2])
         manader = (d2.year - d1.year) * 12 + (d2.month - d1.month) - (d2.day < d1.day)
-        return f"{manader} hela månader mellan {d1} och {d2}."
+        ar, man = divmod(d1.month - 1 + manader, 12)
+        ar, man = d1.year + ar, man + 1
+        efter_manader = date(ar, man, min(d1.day, calendar.monthrange(ar, man)[1]))
+        dagar = (d2 - efter_manader).days
+        return (f"{manader} hela månader och {dagar} dagar mellan {d1} och {d2} "
+                f"({(d2 - d1).days} dagar totalt).")
