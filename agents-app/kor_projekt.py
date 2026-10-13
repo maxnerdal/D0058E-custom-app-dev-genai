@@ -1,12 +1,13 @@
-"""Kör projektets crew på en behovsanalys och sparar resultatet.
+"""Run the project crew on one needs analysis and save the results.
 
-Gör samma sak som agents-appens webbgränssnitt (anropar run_crew_pipeline),
-men från terminalen, så att varje körning sparas i en egen mapp.
+Project code (new file). Does the same as the agents app's web interface
+(calls run_crew_pipeline), but from the terminal, and saves each run in a
+folder of its own.
 
-Användning (från web-based-course/):
-    KUNSKAPSBAS=1 python agents-app/kor_projekt.py <behovsanalys.txt> <sequential|hierarchical> <körmapp>
+Usage (from web-based-course/):
+    KUNSKAPSBAS=1 python agents-app/kor_projekt.py <needs-analysis.txt> <sequential|hierarchical> <run-folder>
 
-KUNSKAPSBAS=0 kör Kravkontrollanten utan rag_query.
+KUNSKAPSBAS=0 runs the Kravkontrollant without rag_query.
 """
 
 import json
@@ -16,35 +17,36 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-# Lägg till web-based-course/ (för shared/) och agents-app/ (för ai/ och config)
-# i Pythons sökväg, så att importen nedan hittar kursens moduler.
+# Add web-based-course/ (for shared/) and agents-app/ (for ai/ and config) to
+# Python's search path, so that the import below finds the course modules.
+# Same lines as the course's run.py.
 APP_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_ROOT.parent))
 sys.path.insert(0, str(APP_ROOT))
 
-# Kursens funktion som bygger crewet (agenter, tasks, verktyg, processläge) och kör det.
+# The course function that builds the crew (agents, tasks, tools, process) and runs it.
 from ai.crew import run_crew_pipeline
 
-# Kursens crew.py sparar varje LLM-svar som /tmp/crew_response_<nr>_<agent>_<tid>.txt.
+# The course's crew.py saves every LLM response as /tmp/crew_response_<no>_<agent>_<time>.txt.
 RESPONSE_FILES = "crew_response_*.txt"
 
 
 def log(message: str) -> None:
-    """Skriv ut ett meddelande med klockslag. flush=True skriver ut direkt, utan buffert."""
+    """Print a message with the time. flush=True prints at once, without buffering."""
     print(f"[{datetime.now():%H:%M:%S}] {message}", flush=True)
 
 
 def main() -> None:
-    # Argumenten: behovsanalysens textfil, processläge och körmapp.
+    # The arguments: the needs analysis text file, the process type and the run folder.
     needs_file, process, run_dir = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    # Radera svarsfiler från förra körningen, så att de inte följer med i den här.
+    # Delete response files from the previous run, so they are not copied with this one.
     for f in Path("/tmp").glob(RESPONSE_FILES):
         f.unlink()
 
-    # Kör crewet och mät tiden. Behovsanalysen skickas in som "topic",
-    # kursens namn på indata. on_progress=log ger statusmeddelandena klockslag.
+    # Run the crew and time it. The needs analysis is passed as "topic", the
+    # course's name for the input. on_progress=log adds the time to the status messages.
     start = time.time()
     result = run_crew_pipeline(
         topic=needs_file.read_text(encoding="utf-8"),
@@ -53,16 +55,16 @@ def main() -> None:
     )
     seconds = round(time.time() - start)
 
-    # resultat.json: slutsvar, varje tasks svar, tokenanvändning och körtid.
-    # ensure_ascii=False behåller å, ä, ö. default=str gör om objekt som JSON inte kan spara.
+    # resultat.json: final answer, every task's output, token usage and run time.
+    # ensure_ascii=False keeps å, ä, ö. default=str turns objects JSON cannot store into text.
     (run_dir / "resultat.json").write_text(
         json.dumps({**result, "sekunder": seconds}, ensure_ascii=False, indent=2, default=str),
         encoding="utf-8",
     )
-    # slutsvar.md: bara crewets sista svar, det som jämförs mot facit.
+    # slutsvar.md: only the crew's final answer, the one compared with the facit.
     (run_dir / "slutsvar.md").write_text(result["result"], encoding="utf-8")
 
-    # Kopiera alla LLM-svar från /tmp till körmappen, i nummerordning.
+    # Copy all LLM responses from /tmp to the run folder, in number order.
     calls_dir = run_dir / "llm-anrop"
     calls_dir.mkdir(exist_ok=True)
     for f in sorted(Path("/tmp").glob(RESPONSE_FILES)):
@@ -71,6 +73,6 @@ def main() -> None:
     log(f"KLAR efter {seconds} s")
 
 
-# Kör main() bara när filen startas direkt, inte när den importeras.
+# Run main() only when the file is started directly, not when it is imported.
 if __name__ == "__main__":
     main()
