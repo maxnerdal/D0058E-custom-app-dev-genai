@@ -17,8 +17,12 @@ from typing import Optional
 
 from crewai import LLM, Agent
 
+# Project code: the project's own tools, defined in ai/tools.py.
 from ai.tools import DatumKontrollTool, RAGQueryTool, UppdragSokTool
 
+# Project code: maps the tool names used in the agent definitions below to the
+# tool classes. create_agent() looks up each name here and creates the tool.
+# datum_kontroll is registered but not given to any agent in the final crew.
 TOOL_MAP = {
     "uppdrag_sok": UppdragSokTool,
     "rag_query": RAGQueryTool,
@@ -26,6 +30,7 @@ TOOL_MAP = {
 }
 
 
+# Course code.
 @dataclass
 class AgentDefinition:
     """Definition of a CrewAI agent.
@@ -47,6 +52,7 @@ class AgentDefinition:
     verbose: bool = True
 
 
+# Course code.
 def _get_llm_model_string() -> str:
     """
     Build the litellm-compatible model string.
@@ -79,6 +85,7 @@ def _get_llm_model_string() -> str:
         return model
 
 
+# Course code, extended for the project (LLM settings, tools and max_iter).
 def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     """
     Create a CrewAI Agent from a definition.
@@ -95,12 +102,17 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     """
     from config import config
 
+    # Project code: an LLM object instead of only the model name, so that
+    # temperature and max_tokens from config.json are used. max_tokens stops
+    # runaway generation. timeout=600 gives the slow local model up to 10 minutes
+    # per call.
     llm_model = llm_client or LLM(
         model=_get_llm_model_string(),
         temperature=config.get("temperature", 0.7),
         max_tokens=config.get("max_tokens", 1024),
         timeout=600,
     )
+    # Project code: turn the agent's tool names into tool objects.
     tools = [TOOL_MAP[name]() for name in definition.tools]
 
     agent = Agent(
@@ -109,8 +121,10 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
         backstory=definition.backstory,
         llm=llm_model,
         function_calling_llm=None,  # Force text-based tool calling (ReAct) for local models
-        tools=tools,
+        tools=tools,  # Project code: gives the agent its tools.
         allow_delegation=definition.allow_delegation,
+        # Project code: at most this many think/tool rounds per task, so the agent
+        # cannot loop forever.
         max_iter=config.get("max_iterations", 5),
         verbose=definition.verbose,
     )
@@ -118,6 +132,8 @@ def create_agent(definition: AgentDefinition, llm_client=None) -> Agent:
     return agent
 
 
+# Project code: the course's Researcher, Writer and Reviewer are replaced by the
+# project's three agents.
 def get_agents() -> list[AgentDefinition]:
     """
     Return the agent definitions for the project crew.
@@ -136,8 +152,12 @@ def get_agents() -> list[AgentDefinition]:
     """
     import os
 
+    # The switch for the comparison with and without the knowledge base: with
+    # KUNSKAPSBAS=0 the Kravkontrollant gets no tools and must answer from the
+    # model's own knowledge.
     kontroll_tools = ["rag_query"] if os.environ.get("KUNSKAPSBAS", "1") == "1" else []
 
+    # Finds assignments that match the candidate's wishes. Does not judge requirements.
     researcher = AgentDefinition(
         role="Uppdragsresearcher",
         goal="Find the assignments that match the candidate's period, geography and type of work",
@@ -152,6 +172,7 @@ def get_agents() -> list[AgentDefinition]:
         verbose=True,
     )
 
+    # Looks up the framework agreement's rules in the knowledge base via rag_query.
     kontrollant = AgentDefinition(
         role="Kravkontrollant",
         goal="Find out exactly what the framework agreement requires of the consultant",
@@ -165,6 +186,8 @@ def get_agents() -> list[AgentDefinition]:
         verbose=True,
     )
 
+    # Judges each assignment against the rules and writes the answer to the
+    # candidate. In hierarchical mode crew.py makes this agent the manager.
     konsultchef = AgentDefinition(
         role="Konsultchef",
         goal=(
@@ -181,4 +204,5 @@ def get_agents() -> list[AgentDefinition]:
         verbose=True,
     )
 
+    # The order is the task order in sequential mode.
     return [researcher, kontrollant, konsultchef]
