@@ -71,8 +71,8 @@ def get_tasks() -> list[TaskDefinition]:
     1. Search: assignments matching the candidate's preferences
     2-4. Rules: one fixed question per agreement rule, the same with and
          without the knowledge base (the retrieval questions from report 4.1)
-    5. Check: each requirement per assignment
-    6. Answer: the message to the candidate
+    5-7. Checks: one agreement rule each against the candidate and the assignments
+    8. Answer: the message to the candidate
 
     {topic} is the candidate's needs analysis.
 
@@ -108,24 +108,46 @@ def get_tasks() -> list[TaskDefinition]:
         )
     ]
 
-    kontroll_task = TaskDefinition(
+    karens_task = TaskDefinition(
         description=(
-            behov + "Check each assignment from the search against the three agreement "
-            "rules and the assignment's own requirements (Krav). "
-            "Verdicts: met, not met, conditional (not met today but can be met "
-            "before the assignment starts) or unclear (information missing)."
+            behov + "Apply the agreement's rule on quarantine (karens) after employment "
+            "in a region, as you found it in the context. Which assignments from the "
+            "search may the candidate not take because of it? If you do not know "
+            "the rule, say so."
         ),
         expected_output=(
-            "Per assignment: each requirement with verdict and a short reason that "
-            "names the rule."
+            "The assignments the candidate may not take because of karens, each with "
+            "its region and the reason, or 'none'."
         ),
+        agent_role="Konsultchef",
+    )
+
+    erfarenhet_task = TaskDefinition(
+        description=(
+            behov + "Apply the agreement's rule on clinical experience, as you found it "
+            "in the context. Does the candidate have the clinical experience the "
+            "agreement requires? If you do not know the rule, say so."
+        ),
+        expected_output="Yes or no, with the rule and the candidate's experience.",
+        agent_role="Konsultchef",
+    )
+
+    hlr_task = TaskDefinition(
+        description=(
+            behov + "Apply the agreement's rule on CPR training (HLR), as you found it "
+            "in the context. For each assignment from the search: is the candidate's "
+            "HLR training met, not met, or conditional (not met today but can be met "
+            "before the assignment starts)? If you do not know the rule, say so."
+        ),
+        expected_output="Per assignment: the verdict on HLR and the reason.",
         agent_role="Konsultchef",
     )
 
     svar_task = TaskDefinition(
         description=(
-            behov + "Write the answer to the candidate, based on the requirement check. "
-            "Offer only assignments where no requirement is not met."
+            behov + "Write the answer to the candidate, based on the three checks of "
+            "the agreement's rules and on each assignment's own requirements (Krav). "
+            "Do not offer an assignment that a check excluded."
         ),
         expected_output=(
             "1) Assignments to offer, with reason. 2) Assignments that are not "
@@ -135,4 +157,4 @@ def get_tasks() -> list[TaskDefinition]:
         agent_role="Konsultchef",
     )
 
-    return [sok_task, *regel_tasks, kontroll_task, svar_task]
+    return [sok_task, *regel_tasks, karens_task, erfarenhet_task, hlr_task, svar_task]
