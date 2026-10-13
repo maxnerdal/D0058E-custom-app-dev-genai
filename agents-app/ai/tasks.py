@@ -54,10 +54,10 @@ def create_task(definition: TaskDefinition, agent) -> Task:
     Returns:
         CrewAI Task instance
     """
-    # Project code: give the task only the agent's tools that the definition
-    # names. Without the knowledge base the Kravkontrollant has no tools, so its
-    # tasks get none either. In hierarchical mode tasks have no agent (the
-    # manager delegates them), so they get no tools here.
+    # Project code: the task gets the tools listed in its definition, taken from
+    # the agent. A listed tool the agent does not have is skipped, so without
+    # the knowledge base the rule tasks get no rag_query. In hierarchical mode
+    # tasks have no agent (the manager delegates them), so they get no tools.
     tools = [t for t in agent.tools if t.name in definition.tools] if agent else []
 
     task = Task(
