@@ -124,8 +124,9 @@ def get_agents() -> list[AgentDefinition]:
 
     The crew matches a nurse's needs analysis against assignments:
     - Uppdragsresearcher: finds assignments that match the candidate's preferences
-    - Kravkontrollant: checks the agreement's and the assignment's requirements
-    - Konsultchef: decides what the candidate is told (manager in hierarchical mode)
+    - Kravkontrollant: finds the agreement's rules in the knowledge base
+    - Konsultchef: checks each assignment and decides what the candidate is told
+      (manager in hierarchical mode)
 
     The environment variable KUNSKAPSBAS=0 removes rag_query from the
     Kravkontrollant, for the comparison without the knowledge base.
@@ -135,9 +136,7 @@ def get_agents() -> list[AgentDefinition]:
     """
     import os
 
-    kontroll_tools = ["datum_kontroll"]
-    if os.environ.get("KUNSKAPSBAS", "1") == "1":
-        kontroll_tools.insert(0, "rag_query")
+    kontroll_tools = ["rag_query"] if os.environ.get("KUNSKAPSBAS", "1") == "1" else []
 
     researcher = AgentDefinition(
         role="Uppdragsresearcher",
@@ -155,15 +154,11 @@ def get_agents() -> list[AgentDefinition]:
 
     kontrollant = AgentDefinition(
         role="Kravkontrollant",
-        goal=(
-            "Check, for each assignment, whether the candidate meets the framework "
-            "agreement's requirements and the assignment's own requirements"
-        ),
+        goal="Find out exactly what the framework agreement requires of the consultant",
         backstory=(
-            "You check candidates against the national framework agreement for agency "
-            "staff in Swedish regions, RS 2022-03983, and against each assignment's "
-            "requirements. You never guess a rule. When the information is missing "
-            "you say so."
+            "You know the national framework agreement for agency staff in Swedish "
+            "regions, RS 2022-03983. You never guess a rule. When you cannot find "
+            "a rule you say so."
         ),
         tools=kontroll_tools,
         allow_delegation=False,
@@ -172,7 +167,10 @@ def get_agents() -> list[AgentDefinition]:
 
     konsultchef = AgentDefinition(
         role="Konsultchef",
-        goal="Decide which assignments to offer the candidate and explain why, in Swedish",
+        goal=(
+            "Check each assignment against the agreement's rules and its own "
+            "requirements, and decide which assignments to offer the candidate"
+        ),
         backstory=(
             "You are the consultant manager. You turn your specialists' results into "
             "a clear answer to the candidate: which assignments fit, which do not and "

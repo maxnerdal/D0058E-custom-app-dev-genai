@@ -111,17 +111,15 @@ def get_tasks() -> list[TaskDefinition]:
     kontroll_task = TaskDefinition(
         description=(
             behov + "Check each assignment from the search against the three agreement "
-            "rules and the assignment's own requirements (Krav). Use datum_kontroll "
-            "for calculations between dates. "
+            "rules and the assignment's own requirements (Krav). "
             "Verdicts: met, not met, conditional (not met today but can be met "
             "before the assignment starts) or unclear (information missing)."
         ),
         expected_output=(
             "Per assignment: each requirement with verdict and a short reason that "
-            "names the rule or the date calculation."
+            "names the rule."
         ),
-        agent_role="Kravkontrollant",
-        tools=["datum_kontroll"],
+        agent_role="Konsultchef",
     )
 
     svar_task = TaskDefinition(
