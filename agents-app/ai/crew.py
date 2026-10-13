@@ -23,16 +23,18 @@ from crewai import Crew, Process
 from ai.agents import get_agents, create_agent, AgentDefinition
 from ai.tasks import get_tasks, create_task, TaskDefinition
 
+# Project code: the agent that becomes the manager in hierarchical mode.
 MANAGER_ROLE = "Konsultchef"
 
 
+# Course code, extended for the project (manager_agent).
 def assemble_crew(
     agents: list,
     tasks: list,
     process_type: str = "sequential",
     verbose: bool = True,
     on_task_done: Optional[Callable] = None,
-    manager_agent=None,
+    manager_agent=None,  # Project code.
 ) -> Crew:
     """
     Assemble a CrewAI Crew from agents and tasks.
@@ -61,6 +63,8 @@ def assemble_crew(
     )
     if on_task_done:
         kwargs["task_callback"] = on_task_done
+    # Project code: in hierarchical mode CrewAI needs a manager. Our own agent is
+    # used instead of letting CrewAI create one.
     if process_type == "hierarchical":
         kwargs["manager_agent"] = manager_agent
 
@@ -68,6 +72,7 @@ def assemble_crew(
     return crew
 
 
+# Course code.
 def execute_crew(crew: Crew, inputs: dict = None) -> dict:
     """
     Execute a crew and return results.
@@ -117,6 +122,7 @@ def execute_crew(crew: Crew, inputs: dict = None) -> dict:
         }
 
 
+# Course code.
 def on_task_done_callback(task_output) -> None:
     """
     Callback invoked when a task completes.
@@ -135,6 +141,7 @@ def on_task_done_callback(task_output) -> None:
     print(f"[TASK_DONE:{agent_name}] Task completed")
 
 
+# Course code.
 def build_agent_map(
     agent_defs: list[AgentDefinition],
     agents: list,
@@ -157,6 +164,7 @@ def build_agent_map(
     return agent_map
 
 
+# Course code, extended for the project (the manager in hierarchical mode).
 def initialize_crew(
     process_type: Optional[str] = None,
     on_progress: Optional[Callable[[str], None]] = None,
@@ -229,8 +237,10 @@ def initialize_crew(
     _log("Creating task instances...")
     agent_map = build_agent_map(agent_defs, agents)
 
-    # In hierarchical mode the Konsultchef leads the crew instead of working in it.
-    # The tasks get no agent, so the manager decides who does each one.
+    # Project code: in hierarchical mode the Konsultchef leads the crew instead of
+    # working in it. It is taken out of the agent list (CrewAI does not allow the
+    # manager among the agents) and may delegate. The tasks get no agent, so the
+    # manager decides who does each one.
     manager = None
     if process_type == "hierarchical":
         manager = agent_map.pop(MANAGER_ROLE)
@@ -240,6 +250,7 @@ def initialize_crew(
 
     tasks = []
     for task_def in task_defs:
+        # Project code: hierarchical mode, task without agent.
         if manager is not None:
             tasks.append(create_task(task_def, None))
             _log(f"  Task created (manager decides): {task_def.description[:60]}...")
@@ -262,7 +273,7 @@ def initialize_crew(
         tasks=tasks,
         process_type=process_type,
         verbose=True,
-        manager_agent=manager,
+        manager_agent=manager,  # Project code.
     )
     if crew is None:
         raise NotImplementedError("assemble_crew not yet implemented")
@@ -272,6 +283,7 @@ def initialize_crew(
     return crew
 
 
+# Course code, extended for the project (keeps the manager).
 def run_crew(
     crew: Crew,
     topic: str,
@@ -356,6 +368,8 @@ def run_crew(
         process=crew.process,
         verbose=crew.verbose,
         task_callback=_task_done_cb,
+        # Project code: the crew is rebuilt here, and without this line the
+        # manager would be lost and hierarchical mode would fail.
         manager_agent=crew.manager_agent,
     )
 
@@ -488,6 +502,7 @@ def run_crew(
     return result
 
 
+# Course code.
 def run_crew_pipeline(
     topic: str,
     process_type: Optional[str] = None,
