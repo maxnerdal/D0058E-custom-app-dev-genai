@@ -58,6 +58,9 @@ def create_task(definition: TaskDefinition, agent) -> Task:
     # the agent. A listed tool the agent does not have is skipped, so without
     # the knowledge base the rule tasks get no rag_query. In hierarchical mode
     # tasks have no agent (the manager delegates them), so they get no tools.
+    # This was added when the Kravkontrollant had two tools (rag_query and
+    # datum_kontroll), to limit each task to one of them. In the final crew each
+    # agent has at most one tool, so it makes no difference to the runs.
     tools = [t for t in agent.tools if t.name in definition.tools] if agent else []
 
     task = Task(
